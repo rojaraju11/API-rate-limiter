@@ -136,18 +136,6 @@ A single local Spring Boot instance with Redis on WSL 2 handled **150,233 reques
 * All routes covered by the filter share a policy. Keep settings identical across replicas and isolate environments by database. Eviction, lost writes during failover or a Redis reset can restore tokens early. Atomic execution provides concurrency control within a primary.
 * Retry-After is rounded to seconds and cannot reserve the next token. Redis wall-clock jumps can affect refill. Consider aggregated outage logging before running under sustained failure.
 
-## Interview questions
-
-1. **Why would a synchronized Java method fail here?** Its lock covers one JVM. Another server could spend the same token.
-2. **Why use Lua instead of GET followed by SET?** Lua checks and updates the balance in one serialized operation. Separate commands allow a stale read.
-3. **What controls burst size?** Capacity. Ten tokens allow ten immediate admissions from full, then refill controls sustained traffic.
-4. **Why store thousandths?** A rejected call after 100 ms at two tokens per second retains 200 units for the next call.
-5. **Why read Redis TIME?** Servers with different local clocks use the same time source for each decision.
-6. **Why refresh expiry on rejection?** A key must remain until discarding its partial balance is safe. The full refill interval is a conservative bound.
-7. **Why return 503 instead of 429 on a connection failure?** There is no evidence the client exhausted its quota.
-8. **How does the test demonstrate distributed consistency?** Two separate HTTP servers alternate requests with one client key. Together they admit only three in the initial burst.
-9. **How would you add per-route limits?** Include a stable route identifier in the Redis key and select a policy for that route. Avoid raw URLs with unbounded IDs.
-10. **How would you investigate a high p95?** Separate 200 and 429 latency, measure Redis command time, and compare one hot client with many independent clients under equal offered load.
 
 ## References and attribution
 
