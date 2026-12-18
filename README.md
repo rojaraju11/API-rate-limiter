@@ -115,15 +115,18 @@ The default is five virtual users sharing one key for 15 seconds without pauses.
 
 ## Performance Benchmarks
 
-![150,233 requests, 1,074 req/s peak, 100 concurrent VUs and 0% unexpected HTTP failures](docs/benchmarks/overview.svg)
+A single local Spring Boot instance with Redis on WSL 2 handled **150,233 requests across three runs**. Throughput includes both accepted (HTTP 200) and rate-limited (HTTP 429) responses.
 
-![Throughput at 10, 50 and 100 VUs was 817.72, 1,019.37 and 1,074.29 req/s](docs/benchmarks/throughput.svg)
-
-![Average and P95 latency in ms at 10, 50 and 100 VUs was 11.45 and 26.92, 45.48 and 102.42, 84.86 and 151.41 respectively](docs/benchmarks/latency.svg)
-
-![32,215 accepted (21.44%), 118,018 rate-limited (78.56%) and zero unexpected failures](docs/benchmarks/distribution.svg)
-
-![10 VUs made 24,539 requests in 30 seconds. 50 and 100 VUs made 61,172 and 64,522 requests respectively in 60 seconds](docs/benchmarks/load-summary.svg)
+| Metric               | 10 VUs | 50 VUs | 100 VUs |
+|----------------------|-------:|-------:|--------:|
+| Duration             |    30s |    60s |     60s |
+| Total requests       | 24,539 | 61,172 |  64,522 |
+| Throughput (req/s)   | 817.72 | 1,019.37 | 1,074.29 |
+| Accepted requests    |  6,578 | 12,738 |  12,899 |
+| Rejected requests    | 17,961 | 48,434 |  51,623 |
+| Average latency (ms) |  11.45 |  45.48 |   84.86 |
+| P95 latency (ms)     |  26.92 | 102.42 |  151.41 |
+| Unexpected failures  |     0% |     0% |      0% |
 
 ## Failure handling and limitations
 
