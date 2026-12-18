@@ -1,0 +1,55 @@
+* { box-sizing: border-box }
+body { margin: 0; background: #f3f6fa; color: #152640; font: 15px/1.5 system-ui,sans-serif; font-variant-numeric: tabular-nums }
+.wrap { width: min(1120px, 92%); margin: auto }
+header { background: #11223d; color: white }
+header .wrap, .actions { display: flex; align-items: center; gap: 12px }
+header .wrap { height: 70px; font-size: 19px; font-weight: 650 }
+code { margin-left: auto; font-size: 14px }
+code b { color: #59e3c4 }
+h1 { margin: 26px 0 18px; letter-spacing: -.04em; font-size: 30px }
+h2 { margin: 0; font-size: 17px }
+form, section { background: white; border: 1px solid #dae2ed; border-radius: 15px; padding: 22px; margin-bottom: 18px; box-shadow: 0 3px 9px #23375306 }
+fieldset { margin: 0; border: 0; padding: 0; min-width: 0 }
+.fields, .metrics { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 18px }
+label, button, th { font: 600 14px system-ui }
+input, button { padding: 11px 15px; border-radius: 8px; border: 1px solid #c7d2e0; background: white; color: inherit }
+input { margin-top: 7px; display: block; width: 100%; font: 16px system-ui }
+.actions { margin-top: 18px; flex-wrap: wrap }
+button { cursor: pointer }
+button:hover { background: #edf3fa }
+button:disabled { cursor: wait; opacity: .65 }
+#batch { background: #1955ce; border-color: #1955ce; color: white }
+#batch:hover { background: #1444a6 }
+#clear { margin-left: auto; color: #475973 }
+#progress, .metrics, th, #empty { font-size: 13px; color: #536681 }
+#progress { margin-top: 12px }
+.metrics { grid-template-columns: repeat(6, 1fr); gap: 0; padding: 18px 0 }
+.metrics div { padding: 0 18px; border-left: 1px solid #e5ebf1 }
+.metrics div:first-child { border: 0 }
+strong { display: block; color: #152640; font-size: 24px; overflow-wrap: anywhere }
+.good { color: #08774e }
+.bad { color: #c12c40 }
+.bar { margin-top: 13px; display: grid; grid-template-columns: 105px 1fr 58px; align-items: center; font-size: 14px; font-weight: 600 }
+.bar b { text-align: right }
+.bar div, .bar span { display: block; height: 14px; border-radius: 5px; background: #edf1f6 }
+.bar span { background: currentColor; width: 0; transition: width .18s }
+.log { padding: 0; overflow: hidden }
+.log h2 { padding: 18px 22px }
+.scroll { overflow: auto; max-height: 410px }
+table { width: 100%; border-collapse: collapse; white-space: nowrap }
+td, th { padding: 12px 22px; border-top: 1px solid #e6ebf2; text-align: left }
+th { background: #f8fafc; position: sticky; top: 0 }
+td:nth-child(3) { font-weight: bold }
+#empty { text-align: center; padding: 14px }
+@media(max-width: 950px) {
+  .metrics { grid-template-columns: repeat(3, 1fr); row-gap: 16px }
+}
+@media(max-width: 700px) {
+  .fields { grid-template-columns: 1fr }
+  .metrics { grid-template-columns: repeat(2, 1fr) }
+  button { width: 100% }
+  header .wrap { font-size: 16px; gap: 7px }
+  code { font-size: 12px }
+  h1 { font-size: 26px }
+  form, section { padding: 16px }
+}

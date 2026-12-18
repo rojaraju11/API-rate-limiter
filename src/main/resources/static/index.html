@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rate Limiter | Testing dashboard</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/dashboard.css">
+  <script defer src="/dashboard.js"></script>
+</head>
+<body>
+<header><div class="wrap">
+  <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true">
+    <rect width="34" height="34" rx="9" fill="#59e3c4"/>
+    <path d="M4 18h7l4-11 5 20 4-9h6" stroke="#10213b" stroke-width="2.5" fill="none" stroke-linejoin="round"/>
+  </svg>
+  Rate Limiter <code><b>GET</b> /api/demo</code>
+</div></header>
+<main class="wrap">
+  <h1>Testing dashboard</h1>
+  <form id="controls">
+    <fieldset>
+      <div class="fields">
+        <label>API key<input id="key" required value="alice" autocomplete="off" spellcheck="false"></label>
+        <label>Number of requests<input id="count" type="number" required min="1" max="500" value="25"></label>
+        <label>Request interval (ms)<input id="interval" type="number" required min="0" max="10000" value="0"></label>
+      </div>
+      <div class="actions">
+        <button type="submit">Send Single Request</button>
+        <button type="submit" id="batch">Send Concurrent Requests</button>
+        <button type="button" id="clear">Clear Results</button>
+      </div>
+    </fieldset>
+    <div role="status" id="progress">Ready · Set the interval to 0 ms for a burst.</div>
+  </form>
+  <section class="metrics" aria-label="Session metrics">
+    <div>Total requests<strong id="total">0</strong></div>
+    <div>Successful<strong class="good" id="ok">0</strong></div>
+    <div>Rejected<strong class="bad" id="limited">0</strong></div>
+    <div>Failed<strong id="failed">0</strong></div>
+    <div>Remaining tokens<strong id="tokens">—</strong></div>
+    <div>Avg. response<strong id="average">—</strong></div>
+  </section>
+  <section>
+    <h2>Response breakdown</h2>
+    <div class="bar good">200 Success<div><span id="green"></span></div><b id="successCount">0</b></div>
+    <div class="bar bad">429 Rejected<div><span id="red"></span></div><b id="rejectCount">0</b></div>
+  </section>
+  <section class="log">
+    <h2>Request log</h2>
+    <div class="scroll">
+      <table>
+        <thead><tr><th>Request #</th><th>Timestamp</th><th>HTTP status</th><th>Response time</th><th>Remaining tokens</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+    <p id="empty">Send a request to see its result here.</p>
+  </section>
+</main>
+</body>
+</html>
