@@ -113,6 +113,18 @@ k6 run -e HOSTS=http://localhost:8080,http://localhost:8081 -e CLIENTS=100 -e VU
 
 The default is five virtual users sharing one key for 15 seconds without pauses. Compare that with many clients. Read http_reqs for total throughput, http_req_duration for aggregate latency including p95, accepted_requests for admitted throughput, and rejected_requests and rejection_rate for throttling. Only 200 and 429 are expected. A 503 fails the error threshold. A high request rate dominated by 429s says little about downstream capacity. Record the hardware, Redis distance, configuration, duration and warmup before comparing runs.
 
+## Performance Benchmarks
+
+![150,233 requests, 1,074 req/s peak, 100 concurrent VUs and 0% unexpected HTTP failures](docs/benchmarks/overview.svg)
+
+![Throughput at 10, 50 and 100 VUs was 817.72, 1,019.37 and 1,074.29 req/s](docs/benchmarks/throughput.svg)
+
+![Average and P95 latency in ms at 10, 50 and 100 VUs was 11.45 and 26.92, 45.48 and 102.42, 84.86 and 151.41 respectively](docs/benchmarks/latency.svg)
+
+![32,215 accepted (21.44%), 118,018 rate-limited (78.56%) and zero unexpected failures](docs/benchmarks/distribution.svg)
+
+![10 VUs made 24,539 requests in 30 seconds. 50 and 100 VUs made 61,172 and 64,522 requests respectively in 60 seconds](docs/benchmarks/load-summary.svg)
+
 ## Failure handling and limitations
 
 * Fail-closed (default) returns 503 when Redis access fails. This protects downstream capacity at the cost of availability. Fail-open continues without quota headers and may overload the API. Actuator can still report DOWN because it checks Redis separately.
